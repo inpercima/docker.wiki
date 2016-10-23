@@ -29,7 +29,7 @@ This includes commands to build an image.
 
 ## Build
 
-    docker build -t ubuntu-base /path/to/Dockerfile
+    docker build [-t <NAME>] /path/to/Dockerfile
     docker build -t ubuntu-base .
 
 * **-t \<NAME>** name the image
@@ -42,12 +42,13 @@ with `.`
 
 ## Run
 
-    docker run -i -d -t -p 8080:8081 <IMAGEID>/<IMAGENAME>
+    docker run [-i, -d, -t, -p <PORTS>] <IMAGEID>/<IMAGENAME>
+    docker run -i -d -t -p 8080:8081 ubuntu-base
 
-* **-i** [optional] starts the images as an interactive container
-* **-d** [optional] starts the images as an deamon container
-* **-p \<PORTS>**[optional]  bind ports from local to the container
-* **-t** [optional] maps the console to to the container
+* **-i** starts the images as an interactive container
+* **-d** starts the images as an deamon container
+* **-p \<PORTS>** bind ports from local to the container
+* **-t** maps the console to to the container
 
 ## Remove
 
@@ -56,9 +57,9 @@ with `.`
 # Containers
 ## List
     
-    docker ps -a
+    docker ps [-a]
 
-* **-a** [optional] list all containers, started and stoped, without started are listed only
+* **-a** list all containers, started and also stoped
 
 ## Start
 
@@ -70,6 +71,6 @@ with `.`
 
 ## Remove
 
-    docker rm -f <CONTAINERID>/<CONTAINERNAME>
+    docker rm [-f] <CONTAINERID>/<CONTAINERNAME>
 
-* **-f** [optional] removes the container forced, usefull if the container should be removed while running
+* **-f** removes the container forced, usefull if the container should be removed while running
