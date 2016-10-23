@@ -59,7 +59,7 @@ with `.`
 
 ## Remove
 
-    docker rmi \<IMAGEID>/\<IMAGENAME>
+    docker rmi <IMAGEID>/<IMAGENAME>
 
 # All about containers
 ## List
@@ -73,16 +73,16 @@ with `.`
 
 ## Start
 
-    docker start \<CONTAINERID>/\<CONTAINERNAME>
+    docker start <CONTAINERID>/<CONTAINERNAME>
 
 ## Stop
 
-    docker stop \<CONTAINERID>/\<CONTAINERNAME>
+    docker stop <CONTAINERID>/<CONTAINERNAME>
 
 ## Remove
 ### Command
 
-    docker rm -f \<CONTAINERID>/\<CONTAINERNAME>
+    docker rm -f <CONTAINERID>/<CONTAINERNAME>
 
 ### Options
 * **-f** removes the container forced, usefull if the container should be removed while runnuig
