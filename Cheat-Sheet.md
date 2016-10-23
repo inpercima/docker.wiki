@@ -85,4 +85,4 @@ with `.`
     docker rm -f <CONTAINERID>/<CONTAINERNAME>
 
 ### Options
-* **-f** removes the container forced, usefull if the container should be removed while runnuig
+* **-f** removes the container forced, usefull if the container should be removed while running
