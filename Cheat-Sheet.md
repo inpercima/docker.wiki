@@ -1,5 +1,3 @@
-
-
 # Introduction
 ## General
 Collection of commands and information creating docker images and containers and working with them.
@@ -8,9 +6,8 @@ Collection of commands and information creating docker images and containers and
 * **\<IMAGEID>/\<IMAGENAME>** id or name of the image which want to interact
 * **\<CONTAINERID>/\<CONTAINERNAME>** id or name of the container which want to interact
 
-# All about images
-## Prepare
-### Dockerfile
+# Images
+## Dockerfile
 To create a image a simple textfile named `Dockerfile` is needed.
 This includes commands to build an image.
 
@@ -24,7 +21,6 @@ This includes commands to build an image.
 
     ADD file.txt /newfile.txt
 
-### Commands
 * **FROM** load an image from the docker hub with
 * **MAINTAINER** name the maintainer of the image
 * **RUN** run a command to set some configuration, use a separate line for each command
@@ -32,12 +28,10 @@ This includes commands to build an image.
 * **ADD** add files or directory from the local system into the container
 
 ## Build
-### Command
 
     docker build -t ubuntu-base /path/to/Dockerfile
     docker build -t ubuntu-base .
 
-### Options
 * **-t \<NAME>** name the image
 * **/path/to/Dockerfile** the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
 with `.`
@@ -47,11 +41,9 @@ with `.`
     docker images
 
 ## Run
-### Command
 
     docker run -i -d -t -p 8080:8081 \<IMAGEID>/\<IMAGENAME>
 
-## options
 * **-i** starts the images as an interactive container
 * **-d** starts the images as an deamon container
 * **-p \<PORTS>** bind ports from local to the container
@@ -61,13 +53,11 @@ with `.`
 
     docker rmi <IMAGEID>/<IMAGENAME>
 
-# All about containers
+# Containers
 ## List
-### Command
     
     docker ps -a
 
-### Options
 * **empty options** list all running containers
 * **-a** list all containers
 
@@ -80,9 +70,7 @@ with `.`
     docker stop <CONTAINERID>/<CONTAINERNAME>
 
 ## Remove
-### Command
 
     docker rm -f <CONTAINERID>/<CONTAINERNAME>
 
-### Options
 * **-f** removes the container forced, usefull if the container should be removed while running
