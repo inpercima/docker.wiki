@@ -14,6 +14,7 @@
   * [Start](#start)
   * [Stop](#stop)
   * [Remove](#remove-1)
+  * [Attach](#attach)
 
 # Introduction
 ## General
