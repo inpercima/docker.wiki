@@ -42,12 +42,12 @@ with `.`
 
 ## Run
 
-    docker run -i -d -t -p 8080:8081 \<IMAGEID>/\<IMAGENAME>
+    docker run -i -d -t -p 8080:8081 <IMAGEID>/<IMAGENAME>
 
-* **-i** starts the images as an interactive container
-* **-d** starts the images as an deamon container
-* **-p \<PORTS>** bind ports from local to the container
-* **-t** maps the console to to the container
+* **-i** [optional] starts the images as an interactive container
+* **-d** [optional] starts the images as an deamon container
+* **-p \<PORTS>**[optional]  bind ports from local to the container
+* **-t** [optional] maps the console to to the container
 
 ## Remove
 
@@ -58,8 +58,7 @@ with `.`
     
     docker ps -a
 
-* **empty options** list all running containers
-* **-a** list all containers
+* **-a** [optional] list all containers, started and stoped, without started are listed only
 
 ## Start
 
@@ -73,4 +72,4 @@ with `.`
 
     docker rm -f <CONTAINERID>/<CONTAINERNAME>
 
-* **-f** removes the container forced, usefull if the container should be removed while running
+* **-f** [optional] removes the container forced, usefull if the container should be removed while running
