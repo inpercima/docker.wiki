@@ -1,10 +1,14 @@
 # Introduction
-
+## General
 Collection of commands and information creating docker images and containers and working with them.
 
-# Preparing a image
-## create a Dockerfile
+## Explanation
+* **<IMAGEID>/<IMAGENAME>** id or name of the image which want to interact
+* **<CONTAINERID>/<CONTAINERNAME>** id or name of the container which want to interact
 
+# All about images
+## Prepare
+### Dockerfile
 To create a image a simple textfile named `Dockerfile` is needed.
 This includes commands to build an image.
 
@@ -14,60 +18,69 @@ This includes commands to build an image.
 
     RUN echo "Europe/Berlin" > /etc/timezone && dpkg-reconfigure -f noninteractive tzdata
 
-## commands
+    EXPOSE 80
 
-| command | description | 
-| --------|-------------|
-| FROM | load an image from the docker hub with |
-| MAINTAINER | name the maintainer of the image |
-| RUN | run a command to set some configuration or do anything else, use a separate line for every command |
+    ADD file.txt /newfile.txt
 
-# Creating an image
+### Commands
+* **FROM** load an image from the docker hub with
+* **MAINTAINER** name the maintainer of the image
+* **RUN** run a command to set some configuration, use a separate line for each command
+* **EXPOSE** define a port to watch
+* **ADD** add files or directory from the local system into the container
 
-To create a docker image from a Dockerfile.
+## Build
+### Command
 
-    docker build -t ubuntu-base /path/Dockerfile
-
-With `-t` the image gets an name. Is the Dockerfile in the same directory then `/path/Dockerfile` can replaced
-with `.`.
-
-To create a docker image from a Dockerfile in an other directory.
-
-    docker build /path/Dockerfile
-    
-To create a docker image from a Dockerfile in an other directory.
-
-    docker build /path/Dockerfile
-
-To create a docker image with a name from a Dockerfile in the same directory.
-
+    docker build -t ubuntu-base /path/to/Dockerfile
     docker build -t ubuntu-base .
 
-# Working with images
+### Options
+* **-t <NAME>** name the image like `-t ubuntu-base`
+* **/path/to/Dockerfile** the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
+with `.`
 
-List all existing images.
+## List
 
     docker images
 
-Run a image as an container.
+## Run
+### Command
 
-    docker run <IMAGEID>/<IMAGENAME>
+    docker run -i -d -t -p 8080:8081 <IMAGEID>/<IMAGENAME>
 
-By default after this command the container is stopped. Run a images as a deamon
+## options
+* **-i** starts the images as an interactive container
+* **-d** starts the images as an deamon container
+* **-p <PORTS>** bind ports from local to the container, like `-p 8080:8081`
+* **-t** maps the console to to the container
 
-    docker run -d <IMAGEID>/<IMAGENAME>
-
-Remove a image.
+## Remove
 
     docker rmi <IMAGEID>/<IMAGENAME>
 
-# Working with containers
-
-List all running containers.
+# All about containers
+## List
+### Command
     
-    docker ps
-
-List all containers, also stopped.
-
     docker ps -a
 
+### Options
+* **without options** list all running containers
+* **-a** list all containers
+
+## Start
+
+    docker start <CONTAINERID>/<CONTAINERNAME>
+
+## Stop
+
+    docker stop <CONTAINERID>/<CONTAINERNAME>
+
+## Remove
+### Command
+
+    docker rm -f <CONTAINERID>/<CONTAINERNAME>
+
+### Options
+* **-f** removes the container forced, usefull if the container should be removed while runnuig
