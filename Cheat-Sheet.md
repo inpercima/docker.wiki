@@ -91,3 +91,9 @@ with `.`
     docker rm [-f] <CONTAINERID>/<CONTAINERNAME>
 
 * **-f** removes the container forced, usefull if the container should be removed while running
+
+## Attach
+
+    docker attach <CONTAINERID>/<CONTAINERNAME>
+
+With this command interacting with a started shell is possible. To dettach use `Ctrl`+`P`+`Q`.
