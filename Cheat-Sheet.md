@@ -15,6 +15,7 @@
   * [Stop](#stop)
   * [Remove](#remove-1)
   * [Attach](#attach)
+  * [Exec](#exec)
 
 # Introduction
 ## General
@@ -97,4 +98,10 @@ with `.`
 
     docker attach <CONTAINERID>/<CONTAINERNAME>
 
-With this command interacting with a started shell is possible. To dettach use `Ctrl`+`P`+`Q`.
+With this command interacting with a started shell is possible. It uses the existing instance. To detach use `Ctrl`+`P`+`Q`.
+
+## Exec
+
+    docker exec -i -t <CONTAINERID>/<CONTAINERNAME> bash
+
+Similar to attach with exec it is possible to interact with a shell. The difference is that a new instance is created. To detach use `Ctrl`+`P`+`Q`.
