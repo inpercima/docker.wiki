@@ -1,10 +1,12 @@
+
+
 # Introduction
 ## General
 Collection of commands and information creating docker images and containers and working with them.
 
 ## Explanation
-* **<IMAGEID>/<IMAGENAME>** id or name of the image which want to interact
-* **<CONTAINERID>/<CONTAINERNAME>** id or name of the container which want to interact
+* **\<IMAGEID>/\<IMAGENAME>** id or name of the image which want to interact
+* **\<CONTAINERID>/\<CONTAINERNAME>** id or name of the container which want to interact
 
 # All about images
 ## Prepare
@@ -36,7 +38,7 @@ This includes commands to build an image.
     docker build -t ubuntu-base .
 
 ### Options
-* **-t <NAME>** name the image like `-t ubuntu-base`
+* **-t \<NAME>** name the image
 * **/path/to/Dockerfile** the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
 with `.`
 
@@ -47,17 +49,17 @@ with `.`
 ## Run
 ### Command
 
-    docker run -i -d -t -p 8080:8081 <IMAGEID>/<IMAGENAME>
+    docker run -i -d -t -p 8080:8081 \<IMAGEID>/\<IMAGENAME>
 
 ## options
 * **-i** starts the images as an interactive container
 * **-d** starts the images as an deamon container
-* **-p <PORTS>** bind ports from local to the container, like `-p 8080:8081`
+* **-p \<PORTS>** bind ports from local to the container
 * **-t** maps the console to to the container
 
 ## Remove
 
-    docker rmi <IMAGEID>/<IMAGENAME>
+    docker rmi \<IMAGEID>/\<IMAGENAME>
 
 # All about containers
 ## List
@@ -66,21 +68,21 @@ with `.`
     docker ps -a
 
 ### Options
-* **without options** list all running containers
+* **empty options** list all running containers
 * **-a** list all containers
 
 ## Start
 
-    docker start <CONTAINERID>/<CONTAINERNAME>
+    docker start \<CONTAINERID>/\<CONTAINERNAME>
 
 ## Stop
 
-    docker stop <CONTAINERID>/<CONTAINERNAME>
+    docker stop \<CONTAINERID>/\<CONTAINERNAME>
 
 ## Remove
 ### Command
 
-    docker rm -f <CONTAINERID>/<CONTAINERNAME>
+    docker rm -f \<CONTAINERID>/\<CONTAINERNAME>
 
 ### Options
 * **-f** removes the container forced, usefull if the container should be removed while runnuig
