@@ -105,3 +105,6 @@ With this command interacting with a started shell is possible. It uses the exis
     docker exec -i -t <CONTAINERID>/<CONTAINERNAME> bash
 
 Similar to attach with exec it is possible to interact with a shell. The difference is that a new instance is created. To detach use `Ctrl`+`P`+`Q`.
+
+* **-i** interactive container
+* **-t** maps the console to to the container
