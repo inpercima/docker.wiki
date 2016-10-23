@@ -1,3 +1,20 @@
+# Index
+* [Index](#index)
+* [Introduction](#introduction)
+  * [General](#general)
+  * [Explanation](#explanation)
+* [Images](#images)
+  * [Dockerfile](#dockerfile)
+  * [Build](#build)
+  * [List](#list)
+  * [Run](#run)
+  * [Remove](#remove)
+* [Containers](#containers)
+  * [List](#list-1)
+  * [Start](#start)
+  * [Stop](#stop)
+  * [Remove](#remove-1)
+
 # Introduction
 ## General
 Collection of commands and information creating docker images and containers and working with them.
