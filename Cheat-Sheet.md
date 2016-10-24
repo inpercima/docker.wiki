@@ -108,3 +108,15 @@ Similar to attach with exec it is possible to interact with a shell. The differe
 
 * **-i** interactive container
 * **-t** maps the console to to the container
+
+## Logs
+
+    docker logs <CONTAINERID>/<CONTAINERNAME>
+
+Some logs are mapped to the docker logs.
+
+## Inspect
+
+    docker inspect <CONTAINERID>/<CONTAINERNAME>
+
+Get some informtion about a container.
