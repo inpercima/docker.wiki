@@ -31,18 +31,19 @@ This includes commands to build an image.
 * `CMD` defines a file which run with the container
 
 # Images
-* `docker build [-t <NAME>] /path/to/Dockerfile`
+* `docker build -t <NAME> /path/to/Dockerfile` creates a docker image
  * `-t <NAME>` name the image
  * `/path/to/Dockerfile` the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
 with `.`
 
     docker build -t ubuntu-base .
 
-* `docker run [-i, -d, -t, -p <PORTS>] <IMAGE-ID/NAME>`
+* `docker run [-i, -d, -t, -p <PORTS>] <IMAGE-ID/NAME>` run a docker image
  * `-i` starts the images as an interactive container
  * `-d` starts the images as an deamon container
  * `-p <PORTS>` bind ports from local to the container
  * `-t` maps the console to to the container
+
 
     docker run -it -d -p 8080:8081 ubuntu-base
 
