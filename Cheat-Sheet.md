@@ -35,28 +35,29 @@ This includes commands to build an image.
  * `-t <NAME>` name the image
  * `/path/to/Dockerfile` the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
 with `.`
+
+    docker build -t ubuntu-base .
+
 * `docker run [-i, -d, -t, -p <PORTS>] <IMAGE-ID/NAME>`
  * `-i` starts the images as an interactive container
  * `-d` starts the images as an deamon container
  * `-p <PORTS>` bind ports from local to the container
  * `-t` maps the console to to the container
+
+    docker run -it -d -p 8080:8081 ubuntu-base
+
 * `docker images` list all images
 * `docker rmi <IMAGE-ID/NAME>` delete an image
 
 # Containers
-## List
+* `docker start <CONTAINER-ID/NAME>` starts a container
+* `docker stop <CONTAINER-ID/NAME>` stops a container
+* `docker logs <CONTAINER-ID/NAME>` gets mapped logs from the container
+* `docker inspect <CONTAINER-ID/NAME>` gets some information about the container
     
     docker ps [-a]
 
 * **-a** list all containers, started and also stoped
-
-## Start
-
-    docker start <CONTAINERID>/<CONTAINERNAME>
-
-## Stop
-
-    docker stop <CONTAINERID>/<CONTAINERNAME>
 
 ## Remove
 
@@ -78,15 +79,3 @@ Similar to attach with exec it is possible to interact with a shell. The differe
 
 * **-i** interactive container
 * **-t** maps the console to to the container
-
-## Logs
-
-    docker logs <CONTAINERID>/<CONTAINERNAME>
-
-Some logs are mapped to the docker logs.
-
-## Inspect
-
-    docker inspect <CONTAINERID>/<CONTAINERNAME>
-
-Get some informtion about a container.
