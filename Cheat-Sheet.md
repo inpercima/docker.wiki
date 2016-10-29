@@ -1,29 +1,10 @@
-# Index
-* [Index](#index)
-* [Introduction](#introduction)
-  * [General](#general)
-  * [Explanation](#explanation)
-* [Images](#images)
-  * [Dockerfile](#dockerfile)
-  * [Build](#build)
-  * [List](#list)
-  * [Run](#run)
-  * [Remove](#remove)
-* [Containers](#containers)
-  * [List](#list-1)
-  * [Start](#start)
-  * [Stop](#stop)
-  * [Remove](#remove-1)
-  * [Attach](#attach)
-  * [Exec](#exec)
-
 # Introduction
 ## General
-Collection of commands and information creating docker images and containers and working with them.
+Collection of commands creating/removing docker images and containers and working with them.
 
 ## Explanation
-* **\<IMAGEID>/\<IMAGENAME>** id or name of the image which want to interact
-* **\<CONTAINERID>/\<CONTAINERNAME>** id or name of the container which want to interact
+* `\<IMAGEID>/\<IMAGENAME>` id or name of the image want to use
+* `\<CONTAINERID>/\<CONTAINERNAME>` id or name of the container want to use
 
 # Images
 ## Dockerfile
@@ -38,21 +19,25 @@ This includes commands to build an image.
 
     EXPOSE 80
 
-    ADD file.txt /newfile.txt
+    COPY file.txt /newfile.txt
 
-* **FROM** load an image from the docker hub with
-* **MAINTAINER** name the maintainer of the image
-* **RUN** run a command to set some configuration, use a separate line for each command
-* **EXPOSE** define a port to watch
-* **ADD** add files or directory from the local system into the container
+    ENTRYPOINT ["/path/to/file"]
+
+    CMD ["/path/to/file"]
+
+* `FROM` load an image from the docker hub
+* `MAINTAINER` name the maintainer with contact of the image
+* `RUN` run a command in the image, use a separate line for each command with `&& \` on the end
+* `EXPOSE` define a port t expose
+* `COPY` copy files or directory from the host system into the image
 
 ## Build
 
     docker build [-t <NAME>] /path/to/Dockerfile
     docker build -t ubuntu-base .
 
-* **-t \<NAME>** name the image
-* **/path/to/Dockerfile** the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
+* `-t \<NAME>` name the image
+* `/path/to/Dockerfile` the location of the Dockerfile, is it in the same directory `/path/Dockerfile` can replaced
 with `.`
 
 ## List
